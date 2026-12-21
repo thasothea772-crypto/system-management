@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Inventory & Export System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Car Inventory & Export Management</h1>
+    <p id="status" class="status"></p>
+
+    <section class="grid">
+      <form id="addForm" class="card">
+        <h2>បន្ថែមរថយន្តថ្មី (Add Car)</h2>
+        <input type="number" id="addId" placeholder="ID (e.g. 6)" required />
+        <input type="text" id="addBrand" placeholder="Brand (e.g. Kia)" required />
+        <input type="number" id="addQuty" placeholder="Quantity" min="0" required />
+        <input type="number" id="addPrice" placeholder="Price ($)" min="0" required />
+        <button type="submit">Add Car</button>
+      </form>
+
+      <form id="exportForm" class="card">
+        <h2>បន្ថែមការនាំចេញ (Add Export)</h2>
+        <input type="number" id="expId" placeholder="Car ID" required />
+        <input type="number" id="expQty" placeholder="Quantity to export" min="1" required />
+        <button type="submit">Record Export</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>បញ្ជីរថយន្ត និងស្ថានភាព (Inventory & Exports)</h2>
+        <input type="text" id="searchInput" placeholder="ស្វែងរកតាម ID ឬ Brand..." />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Brand</th>
+            <th>Quty</th>
+            <th>Exported</th>
+            <th>Remain</th>
+            <th>Price ($)</th>
+            <th>Total Price ($)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="carsTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>ក្រាហ្វតម្លៃសរុបតាម Brand</h2>
+        <button id="refreshChartBtn" type="button">Refresh Chart</button>
+      </div>
+      <img id="chartImg" alt="Total Export Price by Brand" />
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
